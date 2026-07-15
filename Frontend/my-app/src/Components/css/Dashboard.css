@@ -1,0 +1,327 @@
+/* ---------------------------------------------------------
+   Reconciliation Ledger — design tokens
+   ink-900   #131A24  headers / stamps text
+   paper     #FAF8F3  page background
+   paper-line#E4DFD3  hairlines / borders
+   flag-amber#C7702B  mismatch / alert accent
+   slate-600 #5B6472  secondary text
+   teal-500  #3E7C74  matched / positive accent
+   plum-600  #7A4B6B  duplicate accent
+--------------------------------------------------------- */
+
+.ledger {
+  --ink-900: #131a24;
+  --paper: #faf8f3;
+  --paper-line: #e4dfd3;
+  --flag-amber: #c7702b;
+  --slate-600: #5b6472;
+  --teal-500: #3e7c74;
+  --plum-600: #7a4b6b;
+
+  background: var(--paper);
+  color: var(--ink-900);
+  min-height: 100vh;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ledger-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  border-bottom: 2px solid var(--ink-900);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.ledger-eyebrow {
+  display: block;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate-600);
+  margin-bottom: 0.4rem;
+}
+
+.ledger-title {
+  font-family: "Roboto Slab", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.ledger-sub {
+  margin: 0.4rem 0 0;
+  color: var(--slate-600);
+  font-size: 0.95rem;
+  max-width: 34ch;
+}
+
+.ledger-tally-strip {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 4px;
+  min-width: 6rem;
+  background: #fff;
+}
+
+.tally-glyph {
+  grid-row: 1 / 3;
+  font-size: 1.3rem;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.tally-count {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.tally-label {
+  font-size: 0.68rem;
+  color: var(--slate-600);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tally--missing .tally-glyph,
+.tally--missing .tally-count {
+  color: var(--flag-amber);
+}
+.tally--invalid .tally-glyph,
+.tally--invalid .tally-count {
+  color: #b7434a;
+}
+.tally--duplicate .tally-glyph,
+.tally--duplicate .tally-count {
+  color: var(--plum-600);
+}
+.tally--mismatch .tally-glyph,
+.tally--mismatch .tally-count {
+  color: var(--teal-500);
+}
+
+/* ---------------- Controls ---------------- */
+
+.ledger-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.control label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-600);
+}
+
+.control select,
+.control input {
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink-900);
+  min-width: 12rem;
+}
+
+.control select:focus-visible,
+.control input:focus-visible,
+button:focus-visible,
+th.sortable:focus-visible {
+  outline: 2px solid var(--teal-500);
+  outline-offset: 2px;
+}
+
+.ledger-clear,
+.ledger-refresh {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.55rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--ink-900);
+  background: transparent;
+  color: var(--ink-900);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ledger-refresh {
+  background: var(--ink-900);
+  color: var(--paper);
+}
+
+.ledger-clear:hover {
+  background: var(--ink-900);
+  color: var(--paper);
+}
+
+.ledger-refresh:hover {
+  background: #2a3444;
+}
+
+/* ---------------- Table ---------------- */
+
+.ledger-table-wrap {
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  background: #fff;
+  overflow-x: auto;
+}
+
+.ledger-state {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--slate-600);
+  font-size: 0.95rem;
+}
+
+.ledger-state--error {
+  color: #b7434a;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ledger-table thead th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-600);
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--ink-900);
+  white-space: nowrap;
+}
+
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover {
+  color: var(--ink-900);
+}
+
+.ledger-table tbody tr {
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.ledger-table tbody tr:hover {
+  background: #f7f4ee;
+}
+
+.ledger-table td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+
+.mono {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.87rem;
+}
+
+.num {
+  text-align: left;
+}
+
+/* Reason stamp — rubber-stamp style tag, slight tilt for character */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transform: rotate(-1deg);
+  white-space: nowrap;
+}
+
+.stamp-glyph {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.95rem;
+}
+
+.stamp--missing {
+  color: var(--flag-amber);
+}
+.stamp--invalid {
+  color: #b7434a;
+}
+.stamp--duplicate {
+  color: var(--plum-600);
+}
+.stamp--mismatch {
+  color: var(--teal-500);
+}
+.stamp--unknown {
+  color: var(--slate-600);
+}
+
+/* ---------------- Footer ---------------- */
+
+.ledger-footer {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--slate-600);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 640px) {
+  .ledger-header {
+    align-items: flex-start;
+  }
+  .ledger-tally-strip {
+    width: 100%;
+  }
+  .control select,
+  .control input {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ---------------- Reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-clear,
+  .ledger-refresh {
+    transition: none;
+  }
+}
